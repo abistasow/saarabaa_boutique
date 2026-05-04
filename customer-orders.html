@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تتبع طلباتي - saarabaa_boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="saarabaa_boutique.png" alt="saarabaa_boutique" style="height: 40px;"></a>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="index.html#products" data-i18n="nav_products">المنتجات</a></li>
+                    <li><a href="customer-orders.html" data-i18n="nav_orders">طلباتي</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch lang-switch-inline">
+                <button class="theme-toggle" title="تغيير المظهر">🌙</button>
+                <div class="custom-dropdown">
+                    <button class="dropdown-btn lang-btn" title="تغيير اللغة">🌐</button>
+                    <div class="custom-dropdown-content">
+                        <a href="#" onclick="app.setLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="app.setLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="app.setLanguage('fr'); return false;">Français</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container main-padding">
+        <div class="checkout-form" style="max-width: 600px; margin: 0 auto;">
+            <h2 class="h2-center" data-i18n="track_orders_title">تتبع طلباتي</h2>
+            <form id="trackOrdersForm">
+                <div class="form-group">
+                    <label data-i18n="enter_email_phone">أدخل البريد الإلكتروني أو رقم الهاتف</label>
+                    <input type="text" id="customerLookupInput" required>
+                </div>
+                <button type="submit" class="btn width-100-percent" data-i18n="btn_find_orders">بحث عن الطلبات</button>
+            </form>
+        </div>
+        <div id="customerOrdersContainer" style="margin-top: 3rem; display: none;">
+            <h3 data-i18n="recent_orders" style="margin-bottom: 1.5rem;">أحدث الطلبات</h3>
+            <div id="customerOrdersList" style="display: flex; flex-direction: column; gap: 1.5rem;"></div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+    <script src="customer-orders.js"></script>
+</body>
+
+</html>

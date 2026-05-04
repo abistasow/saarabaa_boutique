@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكاشير - saarabaa_boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- تضمين مكتبة html5-qrcode لقراءة الباركود -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="saarabaa_boutique.png" alt="saarabaa_boutique"></a>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="admin.html" data-i18n="nav_admin">لوحة التحكم</a></li>
+                    <li><a href="#" id="logoutBtn" style="display:none;" data-i18n="logout">تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch" style="display: flex; gap: 10px; align-items: center;">
+                <button class="theme-toggle" title="تغيير المظهر">🌙</button>
+                <div class="custom-dropdown">
+                    <button class="dropdown-btn lang-btn" title="تغيير اللغة">🌐</button>
+                    <div class="custom-dropdown-content">
+                        <a href="#" onclick="app.setLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="app.setLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="app.setLanguage('fr'); return false;">Français</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="loginSection" class="login-form">
+            <h2 data-i18n="login_title" style="text-align: center; margin-bottom: 1.5rem;">تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label data-i18n="user_label">اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pass_label">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn" data-i18n="btn_login">دخول</button>
+            </form>
+        </div>
+
+        <div id="posDashboard" style="display: none;">
+            <div class="pos-layout">
+                <!-- Products Selection Side -->
+                <div>
+                    <div style="margin-bottom: 15px; display: flex; gap: 10px;">
+                        <button id="startScannerBtn" class="btn" style="padding: 10px; width: auto; flex-shrink: 0;" title="مسح الباركود">📷</button>
+                        <select id="posCategoryFilter" style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; flex: 1;">
+                        <option value="" data-i18n="cat_all">الكل</option>
+                        <option value="فساتين" data-i18n="cat_dresses">فساتين</option>
+                        <option value="جاكيتات" data-i18n="cat_jackets">جاكيتات</option>
+                        <option value="حقائب" data-i18n="cat_bags">حقائب</option>
+                        <option value="أحذية" data-i18n="cat_shoes">أحذية</option>
+                        <option value="إكسسوارات" data-i18n="cat_accessories">إكسسوارات</option>
+                        <option value="عطور" data-i18n="cat_perfumes">عطور</option>
+                        <option value="إلكترونيات" data-i18n="cat_electronics">إلكترونيات</option>
+                        <option value="كتب" data-i18n="cat_books">كتب</option>
+                    </select>
+                    </div>
+                    <div class="pos-products-grid" id="posProductsGrid">
+                        <!-- Products loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- POS Cart Side -->
+                <div class="pos-sidebar">
+                    <div id="posCartItems" style="flex: 1; overflow-y: auto; margin-bottom: 20px;"></div>
+
+                    <div style="border-top: 2px dashed #eee; padding-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: bold; color: #667eea; margin-bottom: 15px;">
+                            <span data-i18n="total">الإجمالي</span>
+                            <span id="posTotal">0</span>
+                        </div>
+                        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between;">
+                            <label data-i18n="pos_paid" style="margin:0;">المبلغ المدفوع:</label>
+                            <input type="number" id="posPaidAmount" style="width: 120px; text-align: center; font-weight: bold;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 15px; color: #2ed573; font-weight: bold;">
+                            <span data-i18n="pos_change">الباقي:</span>
+                            <span id="posChangeAmount">0</span>
+                        </div>
+                        <button id="posCheckoutBtn" class="btn btn-success" data-i18n="pos_pay" style="width: 100%; font-size: 1.2rem; padding: 15px;">دفع وإصدار الفاتورة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة قارئ الباركود -->
+    <div id="scannerModal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="close scanner-close">&times;</span>
+            <h2 data-i18n="pos_scan_barcode" style="margin-bottom: 1rem;">مسح الباركود</h2>
+            <div id="reader" style="width: 100%; max-width: 500px; margin: 0 auto;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="cashier.js"></script>
+</body>
+
+</html>

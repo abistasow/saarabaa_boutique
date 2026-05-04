@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>saarabaa_boutique - متجر أناقة راقية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="saarabaa_boutique.png" alt="saarabaa_boutique"></a>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                    <li><a href="cart.html" data-i18n="nav_cart">السلة</a></li>
+                    <li><a href="cashier.html" data-i18n="nav_cashier">الكاشير</a></li>
+                    <li><a href="admin.html" data-i18n="nav_admin">لوحة التحكم</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch" style="display: flex; gap: 10px; align-items: center;">
+                <button class="theme-toggle" title="تغيير المظهر">🌙</button>
+                <div class="custom-dropdown">
+                    <button class="dropdown-btn lang-btn" title="تغيير اللغة">🌐</button>
+                    <div class="custom-dropdown-content">
+                        <a href="#" onclick="app.setLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="app.setLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="app.setLanguage('fr'); return false;">Français</a>
+                    </div>
+                </div>
+            </div>
+            <a href="cart.html" class="cart-icon" style="color: inherit; text-decoration: none;">
+                🛒
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 data-i18n="hero_title">مرحباً بك في سارابا بوتیک</h1>
+            <p data-i18n="hero_desc">اكتشفي مجموعتنا الأنيقة من الملابس والإكسسوارات الفاخرة</p>
+            <a href="products.html" class="btn" data-i18n="btn_shop">تسوق الآن</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 3rem 0 2rem; flex-wrap: wrap; gap: 1rem;">
+            <h2 data-i18n="all_products" style="font-size: 2.5rem; margin: 0;">جميع المنتجات</h2>
+            <div class="form-group" style="margin-bottom: 0; display: flex; align-items: center; gap: 10px;">
+                <label data-i18n="sort_label" style="font-weight: bold; margin: 0;">الترتيب:</label>
+                <select id="sortProductsSelect" style="width: auto; margin: 0; cursor: pointer;">
+                    <option value="default" data-i18n="sort_default">الافتراضي</option>
+                    <option value="low_high" data-i18n="sort_low_high">الأقل سعراً</option>
+                    <option value="high_low" data-i18n="sort_high_low">الأعلى سعراً</option>
+                </select>
+            </div>
+        </div>
+        <div class="products-grid" id="featuredProducts">
+            <!-- Products loaded by JS -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <section class="container" style="padding: 40px 20px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 3rem; text-align: center;">
+        <h2 data-i18n="about_title" style="margin-bottom: 1rem; font-size: 2rem;">من نحن</h2>
+        <p data-i18n="about_desc" class="product-desc" style="font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.8;">سارابا بوتيك هو وجهتك الأولى للأزياء الفاخرة والإكسسوارات العصرية. نسعى دائماً لتقديم جودة استثنائية وتجربة تسوق لا تُنسى ترضي ذوقك الرفيع.</p>
+        <div style="margin-top: 1.5rem; font-size: 1.1rem;" class="product-desc">
+            <p style="margin-bottom: 0.5rem;"><strong>📞 <span data-i18n="phone">رقم الهاتف</span>:</strong> <a href="tel:+221763809805" style="color: #667eea; text-decoration: none; font-weight: bold;" dir="ltr">+221 763 809 805</a></p>
+            <p><strong>✉️ <span data-i18n="email">البريد الإلكتروني</span>:</strong> <a href="mailto:bayelo011@gmail.com" style="color: #667eea; text-decoration: none; font-weight: bold;">bayelo011@gmail.com</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links" style="margin-bottom: 1.5rem;">
+                <a href="#" target="_blank" style="color: white; margin: 0 15px; text-decoration: none; font-size: 1.1rem;">Instagram 📸</a>
+                <a href="#" target="_blank" style="color: white; margin: 0 15px; text-decoration: none; font-size: 1.1rem;">Facebook 📘</a>
+            </div>
+            <p>&copy; 2024 saarabaa_boutique. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load all products on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            app.renderProducts(app.products, '#featuredProducts');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+{
+    "products": [{
+            "id": 1,
+            "name": {
+                "ar": "فستان سهرة أنيق",
+                "en": "Elegant Evening Dress",
+                "fr": "Robe de Soirée Élégante"
+            },
+            "description": {
+                "ar": "فستان سهرة طويل مصنوع من الحرير الطبيعي، مثالي للمناسبات الخاصة. متوفر بألوان متعددة.",
+                "en": "Long evening dress made of natural silk, perfect for special occasions. Available in multiple colors.",
+                "fr": "Longue robe de soirée en soie naturelle, parfaite pour les grandes occasions. Disponible en plusieurs couleurs."
+            },
+            "price": 250.00,
+            "image": "https://images.unsplash.com/photo-1491349173361-9f41a2c5ff91?w=400&h=600&fit=crop",
+            "stock": 15,
+            "rating": 4.8,
+            "reviewsCount": 24,
+            "category": "فساتين"
+        },
+        {
+            "id": 2,
+            "name": {
+                "ar": "جاكيت جلدي أسود",
+                "en": "Black Leather Jacket",
+                "fr": "Veste en Cuir Noir"
+            },
+            "description": {
+                "ar": "جاكيت جلدي أصلي مريح وأنيق، مناسب للإطلالات اليومية والشتوية.",
+                "en": "Authentic leather jacket, comfortable and stylish, suitable for daily and winter looks.",
+                "fr": "Veste en cuir authentique, confortable et élégante, adaptée aux looks quotidiens et hivernaux."
+            },
+            "price": 180.00,
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=600&fit=crop",
+            "stock": 8,
+            "rating": 4.2,
+            "reviewsCount": 16,
+            "category": "جاكيتات"
+        },
+        {
+            "id": 3,
+            "name": {
+                "ar": "حقيبة يد فاخرة",
+                "en": "Luxury Handbag",
+                "fr": "Sac à Main de Luxe"
+            },
+            "description": {
+                "ar": "حقيبة يد من الجلد الطبيعي مع تصميم عصري، مثالية للاستخدام اليومي.",
+                "en": "Genuine leather handbag with modern design, perfect for daily use.",
+                "fr": "Sac à main en cuir véritable au design moderne, parfait pour un usage quotidien."
+            },
+            "price": 120.00,
+            "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=600&fit=crop",
+            "stock": 12,
+            "rating": 4.9,
+            "reviewsCount": 56,
+            "category": "حقائب"
+        },
+        {
+            "id": 4,
+            "name": {
+                "ar": "حذاء رياضي أبيض",
+                "en": "White Sneakers",
+                "fr": "Baskets Blanches"
+            },
+            "description": {
+                "ar": "حذاء رياضي مريح من قماش وجلد، مثالي للتمارين والاستخدام اليومي.",
+                "en": "Comfortable sneakers made of canvas and leather, perfect for workouts and daily use.",
+                "fr": "Baskets confortables en toile et cuir, parfaites pour l'entraînement et l'usage quotidien."
+            },
+            "price": 90.00,
+            "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=600&fit=crop",
+            "stock": 20,
+            "rating": 4.5,
+            "reviewsCount": 32,
+            "category": "أحذية"
+        },
+        {
+            "id": 5,
+            "name": {
+                "ar": "إكسسوار شعر ذهبي",
+                "en": "Golden Hair Accessory",
+                "fr": "Accessoire de Cheveux Doré"
+            },
+            "description": {
+                "ar": "إكسسوار شعر أنيق مطلي بالذهب، يضيف لمسة جمالية للشعر.",
+                "en": "Elegant gold-plated hair accessory, adds a beautiful touch to your hair.",
+                "fr": "Élégant accessoire de cheveux plaqué or, ajoute une belle touche à vos cheveux."
+            },
+            "price": 35.00,
+            "image": "https://images.unsplash.com/photo-1591370871775-2c92c8f3a82e?w=400&h=600&fit=crop",
+            "stock": 30,
+            "rating": 4.0,
+            "reviewsCount": 8,
+            "category": "إكسسوارات"
+        },
+        {
+            "id": 6,
+            "name": {
+                "ar": "عطر فرنسي فاخر",
+                "en": "Luxury French Perfume",
+                "fr": "Parfum Français de Luxe"
+            },
+            "description": {
+                "ar": "عطر ذو رائحة جذابة تدوم طويلاً، مناسب لجميع الأوقات.",
+                "en": "A perfume with an attractive, long-lasting scent, suitable for all occasions.",
+                "fr": "Un parfum avec un parfum attrayant et de longue durée, adapté à toutes les occasions."
+            },
+            "price": 450.00,
+            "image": "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?w=400&h=600&fit=crop",
+            "stock": 25,
+            "rating": 5.0,
+            "reviewsCount": 110,
+            "category": "عطور"
+        },
+        {
+            "id": 7,
+            "name": {
+                "ar": "ساعة ذكية متطورة",
+                "en": "Advanced Smartwatch",
+                "fr": "Montre Intelligente Avancée"
+            },
+            "description": {
+                "ar": "ساعة ذكية تتبع نشاطك الرياضي وتستقبل الإشعارات بتصميم عصري وأنيق.",
+                "en": "A smartwatch that tracks your fitness activity and receives notifications with a modern design.",
+                "fr": "Une montre intelligente qui suit votre activité physique et reçoit des notifications avec un design moderne."
+            },
+            "price": 300.00,
+            "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=600&fit=crop",
+            "stock": 10,
+            "rating": 3.8,
+            "reviewsCount": 14,
+            "category": "إلكترونيات"
+        },
+        {
+            "id": 8,
+            "name": {
+                "ar": "كتاب فن التصميم",
+                "en": "The Art of Design Book",
+                "fr": "Le Livre de l'Art du Design"
+            },
+            "description": {
+                "ar": "كتاب ملهم يستعرض أهم مبادئ التصميم الحديث وأمثلة عملية لتطبيقها.",
+                "en": "An inspiring book showcasing the core principles of modern design and practical examples.",
+                "fr": "Un livre inspirant présentant les principes fondamentaux du design moderne et des exemples pratiques."
+            },
+            "price": 45.00,
+            "image": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop",
+            "stock": 50,
+            "rating": 4.7,
+            "reviewsCount": 88,
+            "category": "كتب"
+        }
+    ],
+    "orders": [],
+    "admin": {
+        "username": "admin",
+        "password": "admin123"
+    }
+}

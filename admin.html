@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - saarabaa_boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- تضمين مكتبة Chart.js للرسوم البيانية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- تضمين مكتبة JsBarcode لطباعة الباركود -->
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="saarabaa_boutique.png" alt="saarabaa_boutique"></a>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="cashier.html" data-i18n="nav_cashier">الكاشير</a></li>
+                    <li><a href="index.html" data-i18n="back_store">العودة للمتجر</a></li>
+                    <li><a href="#" id="logoutBtn" class="logout-inline" data-i18n="logout">تسجيل الخروج</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch lang-switch-inline">
+                <button class="theme-toggle" title="تغيير المظهر">🌙</button>
+                <div class="custom-dropdown">
+                    <button class="dropdown-btn lang-btn" title="تغيير اللغة">🌐</button>
+                    <div class="custom-dropdown-content">
+                        <a href="#" onclick="app.setLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="app.setLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="app.setLanguage('fr'); return false;">Français</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container main-padding">
+        <div id="loginSection" class="login-form">
+            <h2 class="h2-center" data-i18n="login_title">تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label data-i18n="user_label">اسم المستخدم</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="pass_label">كلمة المرور</label>
+                    <input type="password" id="password" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="btn" data-i18n="btn_login">دخول</button>
+            </form>
+        </div>
+        <div id="adminDashboard" class="admin-dashboard">
+            <div class="dashboard-grid">
+                <div class="stats-card">
+                    <h3 data-i18n="total_prod">إجمالي المنتجات</h3>
+                    <div class="stats-number" id="totalProducts">0</div>
+                </div>
+                <div class="stats-card">
+                    <h3 data-i18n="total_ord">إجمالي الطلبات</h3>
+                    <div class="stats-number" id="totalOrders">0</div>
+                </div>
+                <div class="stats-card">
+                    <h3 data-i18n="total_sales">إجمالي المبيعات</h3>
+                    <div class="stats-number" id="totalSales">0</div>
+                </div>
+                <div class="stats-card">
+                    <h3 data-i18n="total_profit">صافي الأرباح (تقديري)</h3>
+                    <div class="stats-number stats-color" id="totalProfit">0</div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="chart-container chart-container-inline">
+                    <h3 class="h3-center" data-i18n="sales_chart">مؤشر المبيعات</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+                <div class="chart-container chart-container-inline">
+                    <h3 class="h3-center" data-i18n="stock_chart">حالة المخزون للمنتجات</h3>
+                    <canvas id="stockChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="margin-top-3rem">
+                <div class="display-flex">
+                    <h2 data-i18n="recent_orders">أحدث الطلبات</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button id="exportOrdersBtn" class="btn width-auto" style="background: #27ae60;" data-i18n="btn_export_csv">تصدير الطلبات (CSV)</button>
+                        <button id="clearOrdersBtn" class="btn btn-danger width-auto" data-i18n="btn_clear_orders">حذف جميع الطلبات</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="order_no">رقم الطلب</th>
+                                <th data-i18n="customer">العميل</th>
+                                <th data-i18n="date">التاريخ</th>
+                                <th data-i18n="total">الإجمالي</th>
+                                <th class="text-center" data-i18n="order_status">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersList">
+                            <!-- سيتم إضافة الطلبات هنا بواسطة الجافاسكربت -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="margin-top-3rem">
+                <div class="display-flex">
+                    <h2 data-i18n="manage_prod">إدارة المنتجات</h2>
+                    <button id="addNewProductBtn" class="btn btn-success width-auto" data-i18n="btn_add_prod">+ إضافة منتج جديد</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="th_img">الصورة</th>
+                                <th data-i18n="th_name">الاسم</th>
+                                <th data-i18n="th_price">السعر</th>
+                                <th data-i18n="th_stock">المخزون</th>
+                                <th class="text-center" data-i18n="th_actions">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsList">
+                            <!-- المنتجات سيتم إضافتها هنا بواسطة الجافاسكربت -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة تعديل المنتج -->
+    <div id="editProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close edit-close">&times;</span>
+            <h2 id="productModalTitle" data-i18n="modal_edit">تعديل المنتج</h2>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <label data-i18n="th_name">اسم المنتج</label>
+                    <input type="text" id="editProductName" placeholder="اسم المنتج" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="th_price">السعر</label>
+                    <input type="number" id="editProductPrice" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lbl_barcode">الباركود</label>
+                    <input type="text" id="editProductBarcode" placeholder="مثال: 123456789">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="th_stock">المخزون</label>
+                    <input type="number" id="editProductStock" placeholder="0" required>
+                </div>
+                <div class="form-group display-flex-gap">
+                    <div class="flex-1">
+                        <label data-i18n="lbl_rating">التقييم (من 5)</label>
+                        <input type="number" id="editProductRating" step="0.1" min="0" max="5" placeholder="4.5" required>
+                    </div>
+                    <div class="flex-1">
+                        <label data-i18n="lbl_reviews">عدد المراجعات</label>
+                        <input type="number" id="editProductReviewsCount" min="0" placeholder="10" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="th_img">الصورة</label>
+                    <input type="file" id="editProductImageFile" accept="image/*" title="اختر صورة المنتج">
+                    <input type="hidden" id="editProductImageBase64" required>
+                    <div class="margin-top-10 text-align-center">
+                        <img id="editProductImagePreview" class="max-width-100px" src="" alt="Preview">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="filter_label">التصنيف</label>
+                    <div style="display: flex; gap: 10px;">
+                        <select id="editProductCategory" title="اختر تصنيف المنتج" required style="flex: 1;"></select>
+                        <button type="button" class="btn btn-success" id="addNewCategoryBtn" style="width: auto; padding: 0 15px;" title="إضافة تصنيف جديد">+</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lbl_desc">الوصف</label>
+                    <textarea id="editProductDesc" rows="3" placeholder="وصف المنتج" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success width-100-percent" data-i18n="btn_save">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- منطقة طباعة الباركود -->
+    <div id="barcodePrintArea" class="barcode-print-area">
+        <svg id="barcodeCanvas"></svg>
+        <div id="barcodeProductName" class="barcode-name"></div>
+        <div id="barcodeProductPrice" class="barcode-price"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

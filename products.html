@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات - saarabaa_boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo"><img src="saarabaa_boutique.png" alt="saarabaa_boutique"></a>
+            <button class="menu-toggle">☰</button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="products.html" data-i18n="nav_products">المنتجات</a></li>
+                    <li><a href="cart.html" data-i18n="nav_cart">السلة</a></li>
+                    <li><a href="cashier.html" data-i18n="nav_cashier">الكاشير</a></li>
+                    <li><a href="admin.html" data-i18n="nav_admin">لوحة التحكم</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switch lang-switch-inline">
+                <button class="theme-toggle" title="تغيير المظهر">🌙</button>
+                <div class="custom-dropdown">
+                    <button class="dropdown-btn lang-btn" title="تغيير اللغة">🌐</button>
+                    <div class="custom-dropdown-content">
+                        <a href="#" onclick="app.setLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="app.setLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="app.setLanguage('fr'); return false;">Français</a>
+                    </div>
+                </div>
+            </div>
+            <a href="cart.html" class="cart-icon">
+                🛒
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Products Page -->
+    <section class="container container-padding">
+        <h1 class="h1-center" data-i18n="all_products">جميع المنتجات</h1>
+
+        <!-- Search & Filter -->
+        <div class="grid-inline">
+            <div class="form-group form-group-inline">
+                <label data-i18n="search_label">البحث في المنتجات</label>
+                <input type="text" id="searchInput" class="input-inline" data-i18n="search_ph" placeholder="ابحث بالاسم أو الوصف...">
+            </div>
+            <div class="form-group form-group-inline">
+                <label data-i18n="filter_label">التصنيف</label>
+                <select id="categoryFilter" title="اختر تصنيف المنتج">
+          <option value="" data-i18n="cat_all">الكل</option>
+          <option value="فساتين" data-i18n="cat_dresses">فساتين</option>
+          <option value="جاكيتات" data-i18n="cat_jackets">جاكيتات</option>
+          <option value="حقائب" data-i18n="cat_bags">حقائب</option>
+          <option value="أحذية" data-i18n="cat_shoes">أحذية</option>
+          <option value="إكسسوارات" data-i18n="cat_accessories">إكسسوارات</option>
+          <option value="عطور" data-i18n="cat_perfumes">عطور</option>
+          <option value="إلكترونيات" data-i18n="cat_electronics">إلكترونيات</option>
+          <option value="كتب" data-i18n="cat_books">كتب</option>
+        </select>
+            </div>
+            <div class="form-group form-group-inline">
+                <label data-i18n="sort_label">الترتيب</label>
+                <select id="sortFilter" title="اختر طريقة الترتيب">
+                    <option value="default" data-i18n="sort_default">الافتراضي</option>
+                    <option value="low-high" data-i18n="sort_low_high">الأقل سعراً</option>
+                    <option value="high-low" data-i18n="sort_high_low">الأعلى سعراً</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products loaded by JS -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links social-links-inline">
+                <a href="#" target="_blank" class="social-link">Instagram 📸</a>
+                <a href="#" target="_blank" class="social-link">Facebook 📘</a>
+            </div>
+            <p>&copy; 2024 saarabaa_boutique. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render all products
+            app.renderProducts(app.products, '#productsGrid');
+
+            // Search & Filter
+            document.getElementById('searchInput').addEventListener('input', filterProducts);
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('sortFilter').addEventListener('change', filterProducts);
+
+            function filterProducts() {
+                const search = document.getElementById('searchInput').value.toLowerCase();
+                const category = document.getElementById('categoryFilter').value;
+                const sort = document.getElementById('sortFilter').value;
+
+                let filtered = app.products.filter(product => {
+                    const nameStr = app.getLocalized(product.name).toLowerCase();
+                    const descStr = app.getLocalized(product.description).toLowerCase();
+                    const matchesSearch = nameStr.includes(search) || descStr.includes(search);
+                    const matchesCategory = !category || product.category === category;
+                    return matchesSearch && matchesCategory;
+                });
+
+                if (sort === 'low-high') {
+                    filtered.sort((a, b) => a.price - b.price);
+                } else if (sort === 'high-low') {
+                    filtered.sort((a, b) => b.price - a.price);
+                }
+
+                app.renderProducts(filtered, '#productsGrid');
+            }
+        });
+    </script>
+</body>
+
+</html>
